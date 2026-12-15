@@ -1,1 +1,212 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Oliveiras Studio Nails | Campo Grande (prévia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe6;--card:#fffaf4;--tx:#2a1c14;--mut:#7a6455;--ln:#ead9c7;--tan:#d1a78b;--cara:#bc7f55;--sal:#9db8a8;--forte:#8d5632}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1510;--card:#2a1f18;--tx:#f7efe6;--mut:#c4ad9a;--ln:#463629;--forte:#e0a77c}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.55 Figtree,Arial,sans-serif;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.08}
+h2{font-size:32px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px}
+.demo{background:#ffd84d;color:#111;text-align:center;font-size:13px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}
+.hero{background:var(--tan);color:#2a1c14;text-align:center;padding:30px 16px 34px;border-radius:0 0 46px 46px}
+.hero small{font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(44px,13vw,76px);font-weight:800;margin:8px 0}
+canvas{width:100%;max-width:440px;height:300px;display:block;margin:6px auto;touch-action:pan-y;cursor:grab}
+.tons{display:flex;justify-content:center;gap:12px;margin:4px 0 20px}
+.tom{width:42px;height:42px;border-radius:50%;border:3px solid #fff9;cursor:pointer;position:relative;overflow:hidden}
+.tom[aria-pressed=true]{border-color:#fff;outline:3px solid #2a1c14}
+.btn{position:relative;overflow:hidden;display:inline-block;border:0;border-radius:99px;padding:15px 26px;font:700 16px Figtree,sans-serif;background:var(--cara);color:#fff;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 5px 0 #8d5632;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s}
+.hero .btn{background:#2a1c14;box-shadow:0 5px 0 #000}
+section{max-width:720px;margin:auto;padding:46px 20px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:16px 6px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font:800 26px Fraunces,serif;color:var(--forte)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:800px}
+.card{position:relative;overflow:hidden;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:20px 16px;color:var(--tx);font:inherit;cursor:pointer;min-height:132px;transition:transform .2s}
+.card b{display:block;font:800 21px Fraunces,serif;color:var(--forte);margin-bottom:6px}
+.card small{color:var(--mut);font-size:14px}
+.card:first-child{grid-column:span 2;background:var(--sal);border-color:var(--sal)}
+.card:first-child b,.card:first-child small{color:#1f2a25}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fotos figure{aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#e3b9a0,#8d5632)}
+.fotos figure:nth-child(even){margin-top:26px;margin-bottom:-26px}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.curso{background:var(--cara);color:#fff;border-radius:30px;padding:28px 22px}
+.curso .btn{background:#2a1c14;box-shadow:0 5px 0 #000}
+.curso ul{margin:12px 0 22px 20px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:20px}
+.box h3{font-size:16px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;overflow:hidden;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:99px;padding:10px 15px;font:500 15px Figtree,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ln);-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s}
+.chip[aria-pressed=true]{background:var(--cara);border-color:var(--cara);color:#fff}
+#nome{width:100%;margin:20px 0 12px;padding:15px;border-radius:16px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Figtree,sans-serif}
+#resumo{font-size:14px;color:var(--mut);margin-bottom:12px}
+.box .btn{width:100%}
+iframe{width:100%;height:260px;border:0;border-radius:26px}
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:8px;max-width:520px;margin:auto;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:7px;box-shadow:0 8px 28px #0004}
+.barra .btn{flex:1}
+.aperta{transform:translateY(4px) scale(.95)!important;box-shadow:0 0 0 #0000!important;filter:brightness(.93)}
+.onda{position:absolute;border-radius:50%;background:#fff9;pointer-events:none;animation:onda .5s ease-out forwards}
+@keyframes onda{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+</style>
+</head>
+<body>
+<div class="demo">Prévia demonstrativa da RD Digital. Não é o site oficial.</div>
+<header class="hero">
+  <small>Studio Nails & Spa</small>
+  <h1>Oliveiras</h1>
+  <canvas id="unhas" aria-label="Unhas em 3D"></canvas>
+  <div class="tons" id="tons"></div>
+  <a class="btn" href="#agendar">Quero esse tom</a>
+</header>
+
+<section class="stats">
+  <div><b>5,0 ★</b>83 avaliações no Google</div>
+  <div><b>Gel</b>e fibra de vidro</div>
+  <div><b>Cursos</b>para quem quer aprender</div>
+</section>
+
+<section>
+  <h2>Serviços</h2><p class="sub">Toque para começar seu pedido.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>O resultado</h2><p class="sub">Fotos demonstrativas.</p>
+  <div class="fotos" id="fotos"></div>
+</section>
+
+<section id="cursos">
+  <div class="curso">
+    <h2>Cursos</h2>
+    <p>Quer aprender a profissão com quem vive disso?</p>
+    <ul><li>Saiba datas e condições direto no WhatsApp</li></ul>
+    <a class="btn" href="https://wa.me/5521983465519?text=Quero%20saber%20sobre%20os%20cursos" target="_blank" rel="noopener">Quero informações</a>
+  </div>
+</section>
+
+<section id="agendar">
+  <h2>Agende seu horário</h2><p class="sub">Você confirma pelo WhatsApp.</p>
+  <div class="box">
+    <h3>Serviço</h3><div class="chips" id="serv"></div>
+    <h3>Profissional</h3><div class="chips" id="pro"></div>
+    <h3>Dia</h3><div class="chips" id="dias"></div>
+    <h3>Horário</h3><div class="chips" id="horas"></div>
+    <input id="nome" placeholder="Seu nome" aria-label="Seu nome">
+    <p id="resumo" aria-live="polite"></p>
+    <button class="btn" id="ok">Pedir horário no WhatsApp</button>
+  </div>
+</section>
+
+<section>
+  <h2>Onde estamos</h2>
+  <p class="sub">Av. Maria Teresa, 260, Campo Grande, Rio de Janeiro.<br>Terça a sexta 9h–18h · Sábado 9h–16h</p>
+  <iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Oliveiras%20Studio%20Nails%20Av.%20Maria%20Teresa%20260%20Campo%20Grande&output=embed"></iframe>
+</section>
+
+<div class="barra">
+  <a class="btn" href="https://wa.me/5521983465519" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#agendar">Agendar</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const tons=[["Caramelo","#bc7f55"],["Nude","#e3b9a0"],["Sálvia","#9db8a8"],["Café","#5b3a29"],["Perolado","#f1e4d8"]];
+const cats=[["Gel e fibra de vidro","Gel / fibra de vidro","Acabamento natural, a especialidade da casa."],["Esmaltação","Esmaltação","Cor e brilho."],["Manicure e cutilagem","Manicure","Cuidado em cada detalhe."],["Pedicure e spa","Pedicure / spa","Pausa para relaxar."]];
+const servs=["Gel / fibra de vidro","Esmaltação","Manicure","Pedicure / spa"];
+const sel=new Set();let pro="Sem preferência",tom=0,dia,hora,nails=[];
+
+const agora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+const fim=d=>d.getDay()===6?16:(d.getDay()>=2&&d.getDay()<=5)?18:0;
+const horas=d=>{const l=[];for(let h=9;h<fim(d);h++)if(d.toDateString()!==agora.toDateString()||h>agora.getHours())l.push(h+":00");return l};
+const dias=[];
+for(let i=0;dias.length<6;i++){const d=new Date(agora);d.setDate(d.getDate()+i);if(horas(d).length)dias.push(d)}
+function chips(id,itens,ativo,acao){
+  $(id).replaceChildren(...itens.map(v=>{
+    const b=document.createElement("button");b.className="chip";
+    b.textContent=v instanceof Date?v.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}):v;
+    b.setAttribute("aria-pressed",ativo(v));b.onclick=()=>{acao(v);tela()};return b}));
+}
+function tela(){
+  chips("serv",servs,v=>sel.has(v),v=>sel.has(v)?sel.delete(v):sel.add(v));
+  chips("pro",["Sem preferência","Paula","Isabelle","Viviane"],v=>v===pro,v=>pro=v);
+  chips("dias",dias,v=>v===dia,v=>{dia=v;hora=null});
+  if(dia)chips("horas",horas(dia),v=>v===hora,v=>hora=v);else $("horas").textContent="Escolha um dia primeiro.";
+  $("resumo").textContent="Tom de inspiração: "+tons[tom][0];
+}
+tons.forEach(([n,h],i)=>{
+  const b=document.createElement("button");b.className="tom";b.style.background=h;b.setAttribute("aria-label",n);b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{tom=i;[...$("tons").children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i));nails.forEach(m=>m.material.color.set(h));tela()};
+  $("tons").append(b);
+});
+$("ok").onclick=()=>{
+  if(!sel.size||!dia||!hora){$("resumo").textContent="Escolha serviço, dia e horário.";return}
+  const m=`Olá! Sou ${$("nome").value||"cliente do site"}. Quero ${[...sel].join(" + ")} em ${dia.toLocaleDateString("pt-BR")} às ${hora}. Profissional: ${pro}. Tom de inspiração: ${tons[tom][0]}.`;
+  window.open("https://wa.me/5521983465519?text="+encodeURIComponent(m),"_blank");
+};
+cats.forEach(([t,s,d])=>{
+  const b=document.createElement("button");b.className="card";b.innerHTML=`<b>${t}</b><small>${d}</small>`;
+  b.onclick=()=>{sel.add(s);tela();$("agendar").scrollIntoView()};
+  b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+  b.onpointerleave=()=>b.style.transform="";
+  $("cards").append(b);
+});
+[939836,11012159,939835,16363470].forEach((id,i)=>{
+  const f=document.createElement("figure"),img=new Image();img.alt="Foto demonstrativa de unhas";
+  img.onerror=()=>{img.onerror=()=>img.remove();img.src=`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`};
+  img.src=`foto${i+1}.jpg`;f.append(img);$("fotos").append(f);
+});
+tela();
+
+const alvo=".btn,.chip,.card,.tom";
+addEventListener("pointerdown",e=>{
+  const b=e.target.closest(alvo);if(!b)return;
+  b.classList.add("aperta");
+  const r=b.getBoundingClientRect(),t=Math.max(r.width,r.height)*2,o=document.createElement("span");
+  o.className="onda";o.style.cssText=`width:${t}px;height:${t}px;left:${e.clientX-r.left-t/2}px;top:${e.clientY-r.top-t/2}px`;
+  b.append(o);setTimeout(()=>o.remove(),500);
+});
+const soltar=()=>document.querySelectorAll(".aperta").forEach(b=>b.classList.remove("aperta"));
+addEventListener("pointerup",soltar);addEventListener("pointercancel",soltar);
+addEventListener("click",e=>{if(e.target.closest(alvo))navigator.vibrate?.(15)},true);
+
+if(window.THREE)try{
+  const c=$("unhas"),r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,.2,9.5);
+  cena.add(new THREE.AmbientLight(0xffffff,.65));
+  const sol=new THREE.DirectionalLight(0xffffff,.9);sol.position.set(3,5,6);cena.add(sol);
+  const brilho=new THREE.PointLight(0xffffff,1.1,14);cena.add(brilho);
+  const g=new THREE.Group();cena.add(g);
+  for(let i=0;i<5;i++){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),new THREE.MeshPhongMaterial({color:tons[0][1],shininess:160,specular:0xffffff}));
+    m.scale.set(.46,i===2?1.55:1.3,.2);m.position.set((i-2)*.95,(i===2?.35:-Math.abs(i-2)*.12),0);m.rotation.z=(2-i)*.13;
+    g.add(m);nails.push(m);
+  }
+  let x0=null,vel=.006;
+  c.onpointerdown=e=>x0=e.clientX;
+  c.onpointermove=e=>{if(x0!==null){g.rotation.y+=(e.clientX-x0)*.012;x0=e.clientX}};
+  c.onpointerup=c.onpointercancel=c.onpointerleave=()=>x0=null;
+  const medir=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()};
+  addEventListener("resize",medir);medir();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)vel=0;
+  (function anima(t=0){
+    t/=1000;g.rotation.y+=vel;if(Math.abs(g.rotation.y)>.9)vel=-vel;
+    g.position.y=vel?Math.sin(t*1.5)*.12:0;
+    brilho.position.set(Math.sin(t*1.2)*4,2,4);
+    r.render(cena,cam);requestAnimationFrame(anima);
+  })();
+}catch(e){}
+</script>
+</body>
+</html>
